@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Poupança – Controle Moderno</title>
+
+<style>
+    :root {
+        --primary: #2ecc71;
+        --primary-dark: #1e8f4a;
+        --bg: #f4f6f9;
+        --card-bg: #ffffff;
+        --text: #333;
+        --radius: 14px;
+        --shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        padding: 30px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+
+    p {
+        margin-bottom: 25px;
+        font-size: 16px;
+        color: #555;
+    }
+
+    /* GRID */
+    .grid {
+        width: 100%;
+        max-width: 900px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 12px;
+    }
+
+    /* CARDS */
+    .valor {
+        padding: 18px;
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        border: 2px solid #e5e5e5;
+        cursor: pointer;
+        transition: .25s;
+        box-shadow: var(--shadow);
+    }
+
+    .valor:hover {
+        transform: scale(1.05);
+        background: #f1f1f1;
+    }
+
+    .valor.ativo {
+        background: var(--primary);
+        border-color: var(--primary-dark);
+        color: #fff;
+        transform: scale(1.07);
+    }
+
+    /* BARRA DE PROGRESSO */
+    #progresso {
+        width: 100%;
+        max-width: 900px;
+        background: #ddd;
+        height: 35px;
+        border-radius: 20px;
+        margin: 30px auto 10px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: var(--shadow);
+    }
+
+    #progresso div {
+        height: 100%;
+        width: 0%;
+        background: var(--primary);
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+        line-height: 35px;
+        transition: .3s ease-in-out;
+    }
+
+    #resultado {
+        font-size: 24px;
+        margin: 20px 0;
+        font-weight: 700;
+    }
+
+    /* BOTÃO LIMPAR */
+    #limpar {
+        padding: 12px 28px;
+        font-size: 18px;
+        background: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: .25s;
+        box-shadow: var(--shadow);
+    }
+
+    #limpar:hover {
+        background: #c0392b;
+        transform: scale(1.05);
+    }
+</style>
+
+</head>
+<body>
+
+<h1>💰 Controle de Poupança</h1>
+<p>Toque nos valores abaixo para marcar os que já foram economizados.</p>
+
+<div class="grid">
+
+    <!-- TODOS OS VALORES DA SUA TABELA -->
+    <div class="valor">20</div><div class="valor">100</div><div class="valor">20</div><div class="valor">200</div><div class="valor">150</div><div class="valor">30</div><div class="valor">10</div><div class="valor">10</div><div class="valor">150</div><div class="valor">15</div>
+
+    <div class="valor">100</div><div class="valor">50</div><div class="valor">30</div><div class="valor">150</div><div class="valor">200</div><div class="valor">50</div><div class="valor">200</div><div class="valor">200</div><div class="valor">200</div><div class="valor">200</div>
+
+    <div class="valor">30</div><div class="valor">50</div><div class="valor">50</div><div class="valor">200</div><div class="valor">150</div><div class="valor">200</div><div class="valor">150</div><div class="valor">100</div><div class="valor">200</div><div class="valor">200</div>
+
+    <div class="valor">100</div><div class="valor">15</div><div class="valor">200</div><div class="valor">30</div><div class="valor">150</div><div class="valor">20</div><div class="valor">200</div><div class="valor">50</div><div class="valor">15</div><div class="valor">200</div>
+
+    <div class="valor">200</div><div class="valor">30</div><div class="valor">20</div><div class="valor">200</div><div class="valor">15</div><div class="valor">100</div><div class="valor">20</div><div class="valor">200</div><div class="valor">15</div><div class="valor">100</div>
+
+    <div class="valor">50</div><div class="valor">200</div><div class="valor">50</div><div class="valor">50</div><div class="valor">100</div><div class="valor">20</div><div class="valor">20</div><div class="valor">15</div><div class="valor">100</div><div class="valor">15</div>
+
+    <div class="valor">200</div><div class="valor">150</div><div class="valor">10</div><div class="valor">15</div><div class="valor">30</div><div class="valor">30</div><div class="valor">100</div><div class="valor">30</div><div class="valor">100</div><div class="valor">200</div>
+
+    <div class="valor">100</div><div class="valor">30</div><div class="valor">200</div><div class="valor">150</div><div class="valor">200</div><div class="valor">100</div><div class="valor">50</div><div class="valor">150</div><div class="valor">200</div><div class="valor">20</div>
+
+    <div class="valor">10</div><div class="valor">50</div><div class="valor">20</div><div class="valor">150</div><div class="valor">50</div><div class="valor">200</div><div class="valor">150</div><div class="valor">100</div><div class="valor">150</div><div class="valor">10</div>
+
+    <div class="valor">30</div><div class="valor">15</div><div class="valor">50</div><div class="valor">200</div><div class="valor">200</div><div class="valor">200</div><div class="valor">200</div><div class="valor">100</div><div class="valor">10</div><div class="valor">20</div>
+
+    <div class="valor">200</div><div class="valor">150</div><div class="valor">150</div><div class="valor">30</div><div class="valor">100</div><div class="valor">30</div><div class="valor">50</div><div class="valor">15</div><div class="valor">150</div><div class="valor">20</div>
+
+    <div class="valor">200</div><div class="valor">150</div><div class="valor">100</div><div class="valor">100</div><div class="valor">20</div><div class="valor">50</div><div class="valor">100</div><div class="valor">30</div><div class="valor">200</div><div class="valor">200</div>
+
+    <div class="valor">200</div><div class="valor">100</div><div class="valor">20</div><div class="valor">30</div><div class="valor">200</div><div class="valor">10</div><div class="valor">20</div><div class="valor">15</div><div class="valor">200</div><div class="valor">10</div>
+
+    <div class="valor">50</div><div class="valor">30</div><div class="valor">200</div><div class="valor">150</div><div class="valor">30</div><div class="valor">50</div><div class="valor">150</div><div class="valor">100</div><div class="valor">15</div><div class="valor">200</div>
+
+    <div class="valor">15</div><div class="valor">100</div><div class="valor">150</div><div class="valor">50</div><div class="valor">30</div><div class="valor">150</div><div class="valor">150</div><div class="valor">20</div><div class="valor">200</div><div class="valor">200</div>
+
+    <div class="valor">20</div><div class="valor">200</div><div class="valor">15</div><div class="valor">10</div><div class="valor">20</div><div class="valor">50</div><div class="valor">10</div><div class="valor">20</div><div class="valor">15</div><div class="valor">200</div>
+
+    <div class="valor">50</div><div class="valor">100</div><div class="valor">100</div><div class="valor">150</div><div class="valor">50</div><div class="valor">100</div><div class="valor">10</div><div class="valor">100</div><div class="valor">10</div><div class="valor">10</div>
+
+    <div class="valor">200</div><div class="valor">150</div><div class="valor">20</div><div class="valor">30</div><div class="valor">30</div><div class="valor">15</div><div class="valor">15</div><div class="valor">15</div><div class="valor">150</div><div class="valor">20</div>
+
+    <div class="valor">30</div><div class="valor">30</div><div class="valor">30</div><div class="valor">20</div><div class="valor">200</div><div class="valor">15</div><div class="valor">50</div><div class="valor">20</div><div class="valor">100</div><div class="valor">100</div>
+
+    <div class="valor">150</div><div class="valor">200</div><div class="valor">30</div><div class="valor">30</div><div class="valor">30</div><div class="valor">15</div><div class="valor">50</div><div class="valor">30</div><div class="valor">150</div><div class="valor">150</div>
+
+    <div class="valor">150</div><div class="valor">50</div><div class="valor">20</div><div class="valor">50</div><div class="valor">200</div><div class="valor">150</div><div class="valor">150</div><div class="valor">100</div><div class="valor">30</div><div class="valor">100</div>
+
+    <div class="valor">200</div><div class="valor">50</div><div class="valor">10</div><div class="valor">100</div><div class="valor">150</div><div class="valor">150</div><div class="valor">20</div><div class="valor">100</div><div class="valor">100</div><div class="valor">20</div>
+
+</div>
+
+<div id="resultado">Total juntado: R$ 0,00</div>
+
+<div id="progresso"><div></div></div>
+
+<button id="limpar">Limpar Tudo</button>
+
+<script>
+    const meta = 20000;
+    let total = 0;
+
+    const resultado = document.getElementById("resultado");
+    const progresso = document.querySelector("#progresso div");
+
+    function salvar() {
+        localStorage.setItem("totalPoupado", total);
+        const estados = [...document.querySelectorAll('.valor')].map(v => v.classList.contains('ativo'));
+        localStorage.setItem("estadosPoupados", JSON.stringify(estados));
+    }
+
+    function atualizar() {
+        resultado.textContent = `Total juntado: R$ ${total.toLocaleString('pt-BR')}`;
+        let porcent = (total/meta)*100;
+        if(porcent > 100) porcent = 100;
+        progresso.style.width = porcent + "%";
+        progresso.textContent = Math.floor(porcent) + "%";
+    }
+
+    document.querySelectorAll('.valor').forEach(btn => {
+        const val = Number(btn.textContent);
+
+        btn.addEventListener("click", () => {
+            if(btn.classList.contains("ativo")){
+                btn.classList.remove("ativo");
+                total -= val;
+            } else {
+                btn.classList.add("ativo");
+                total += val;
+            }
+            atualizar();
+            salvar();
+        });
+    });
+
+    const salvoTotal = Number(localStorage.getItem("totalPoupado"));
+    const salvoEstados = JSON.parse(localStorage.getItem("estadosPoupados"));
+
+    if(salvoEstados){
+        document.querySelectorAll('.valor').forEach((btn, i) => {
+            if(salvoEstados[i]){
+                btn.classList.add("ativo");
+                total += Number(btn.textContent);
+            }
+        });
+    }
+
+    atualizar();
+
+    document.getElementById("limpar").addEventListener("click", () => {
+        total = 0;
+        document.querySelectorAll('.valor').forEach(v => v.classList.remove("ativo"));
+        localStorage.clear();
+        atualizar();
+    });
+</script>
+
+</body>
+</html>
